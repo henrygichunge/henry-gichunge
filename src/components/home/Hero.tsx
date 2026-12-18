@@ -18,11 +18,11 @@ export default function Hero() {
 
   return (
     <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top_right,rgba(200,169,107,0.10),transparent_60%)]">
-      <Container className="py-10 sm:py-16 lg:py-24">
-        <div className="grid grid-cols-[1fr_auto] gap-x-5 gap-y-7 lg:grid-cols-12 lg:gap-x-14 lg:gap-y-8">
-          {/* Name and tagline: beside the photo on a phone */}
-          <div className="min-w-0 animate-fade-up lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-end">
-            <h1 className="text-5xl leading-[0.95] sm:text-7xl lg:text-8xl">
+      <Container className="py-8 sm:py-14 lg:py-20">
+        <div className="grid gap-7 lg:grid-cols-12 lg:gap-x-14 lg:gap-y-8">
+          {/* Name and tagline */}
+          <div className="animate-fade-up lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end">
+            <h1 className="text-5xl leading-[0.95] sm:text-7xl">
               Henry <span className="italic text-gold">Gichunge</span>
             </h1>
             <p className="mt-4 flex flex-wrap items-baseline gap-x-2 font-serif text-xl text-ivory/90 sm:mt-6 sm:text-3xl">
@@ -41,17 +41,17 @@ export default function Hero() {
             </p>
           </div>
 
-          {/* The photo: small on a phone, large on a desktop */}
+          {/* The wide photo: full width on a phone, the right-hand column on a desktop */}
           <div
-            className="w-28 animate-fade-up sm:w-44 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:w-full lg:max-w-sm lg:self-center lg:justify-self-end"
+            className="animate-fade-up lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:self-center"
             style={{ animationDelay: "0.15s" }}
           >
             <Portrait src={data?.profile.portraitUrl ?? undefined} alt={`Portrait of ${site.name}`} />
           </div>
 
-          {/* Everything else, full width */}
+          {/* Intro, roles, buttons and links */}
           <div
-            className="col-span-2 animate-fade-up lg:col-span-7 lg:col-start-1 lg:row-start-2"
+            className="animate-fade-up lg:col-span-6 lg:col-start-1 lg:row-start-2"
             style={{ animationDelay: "0.1s" }}
           >
             <div className="max-w-xl">
