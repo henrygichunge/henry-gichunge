@@ -3,9 +3,10 @@ import { Link } from "react-router-dom";
 import { Container, SectionHeading } from "../components/ui";
 import PageHeader from "../components/PageHeader";
 import StatusBadge from "../components/StatusBadge";
-import { CardGridSkeleton } from "../components/Skeleton";
+import { CardGridSkeleton, TextSkeleton } from "../components/Skeleton";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useProjects } from "../hooks/useProjects";
+import { useEducation } from "../hooks/useEducation";
 import { educationContent } from "../data/content";
 
 export default function Education() {
@@ -14,6 +15,7 @@ export default function Education() {
     "Henry Gichunge's teaching background, educational interests and education technology work.",
   );
 
+  const { data } = useEducation();
   const { projects, loading } = useProjects();
   const related = projects.filter((p) => educationContent.relatedProjectSlugs.includes(p.slug));
 
@@ -22,50 +24,67 @@ export default function Education() {
       <PageHeader
         eyebrow="Education"
         title="Teaching, learning and the tools between them."
-        intro={educationContent.intro}
+        intro={data?.intro || undefined}
       />
 
-      <section className="py-20 sm:py-28">
-        <Container className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionHeading eyebrow="Teaching background" title="Rooted in the classroom." />
-          </div>
-          <div className="space-y-5 leading-relaxed text-mist lg:col-span-7">
-            {educationContent.teachingBackground.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-            <div className="border border-dashed border-gold-deep p-5">
-              <p className="text-xs uppercase tracking-widest text-gold-deep">Placeholder</p>
-              {educationContent.subjects.map((s) => (
-                <p key={s} className="mt-2 text-sm">
-                  {s}
-                </p>
-              ))}
+      {(!data || data.teaching.length > 0 || data.subjects.length > 0) && (
+        <section className="py-20 sm:py-28">
+          <Container className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <SectionHeading eyebrow="Teaching background" title="Rooted in the classroom." />
             </div>
-          </div>
-        </Container>
-      </section>
+            <div className="space-y-5 leading-relaxed text-mist lg:col-span-7">
+              {data ? (
+                <>
+                  {data.teaching.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                  {data.subjects.length > 0 && (
+                    <div className="pt-2">
+                      <p className="text-xs uppercase tracking-widest text-gold">Subjects taught</p>
+                      <ul className="mt-3 flex flex-wrap gap-2">
+                        {data.subjects.map((subject) => (
+                          <li
+                            key={subject}
+                            className="border border-gold/40 px-3 py-1 text-xs tracking-wide text-ivory/80"
+                          >
+                            {subject}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <TextSkeleton lines={4} label="Loading teaching background" />
+              )}
+            </div>
+          </Container>
+        </section>
+      )}
 
-      <section className="border-t border-line bg-surface/40 py-20 sm:py-28">
-        <Container>
-          <SectionHeading eyebrow="Educational interests" title="Questions worth working on." />
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {educationContent.interests.map((interest, i) => (
-              <li key={interest} className="border border-line bg-canvas p-6">
-                <span className="font-serif text-lg text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
-                <p className="mt-4 font-serif text-2xl">{interest}</p>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+      {data && data.interests.length > 0 && (
+        <section className="border-t border-line bg-surface/40 py-20 sm:py-28">
+          <Container>
+            <SectionHeading eyebrow="Educational interests" title="Questions worth working on." />
+            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {data.interests.map((interest, i) => (
+                <li key={interest} className="border border-line bg-canvas p-6">
+                  <span className="font-serif text-lg text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
+                  <p className="mt-4 font-serif text-2xl">{interest}</p>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
 
       <section className="border-t border-line py-20 sm:py-28">
         <Container>
           <SectionHeading
             eyebrow="Education technology"
             title="Where teaching meets software."
-            intro={educationContent.edtechIntro}
+            intro={data?.edtechIntro || undefined}
           />
           <div className="mt-12">
             {loading ? (

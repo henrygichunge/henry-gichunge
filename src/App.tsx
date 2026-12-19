@@ -25,6 +25,7 @@ const AdminArticleEdit = lazy(() => import("./pages/admin/AdminArticleEdit"));
 const AdminBackground = lazy(() => import("./pages/admin/AdminBackground"));
 const AdminTimelineEdit = lazy(() => import("./pages/admin/AdminTimelineEdit"));
 const AdminSkills = lazy(() => import("./pages/admin/AdminSkills"));
+const AdminEducation = lazy(() => import("./pages/admin/AdminEducation"));
 const AdminCv = lazy(() => import("./pages/admin/AdminCv"));
 const AdminMessages = lazy(() => import("./pages/admin/AdminMessages"));
 const AdminSeo = lazy(() => import("./pages/admin/AdminSeo"));
@@ -87,6 +88,7 @@ export default function App() {
         <Route path="background/new" element={<AdminTimelineEdit />} />
         <Route path="background/:id" element={<AdminTimelineEdit />} />
         <Route path="skills" element={<AdminSkills />} />
+        <Route path="education" element={<AdminEducation />} />
         <Route path="cv" element={<AdminCv />} />
         <Route path="messages" element={<AdminMessages />} />
         <Route path="seo" element={<AdminSeo />} />

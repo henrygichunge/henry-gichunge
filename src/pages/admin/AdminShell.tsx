@@ -10,6 +10,7 @@ const links = [
   { to: "/admin/articles", label: "Articles", end: false },
   { to: "/admin/background", label: "Background", end: false },
   { to: "/admin/skills", label: "Skills", end: false },
+  { to: "/admin/education", label: "Education", end: false },
   { to: "/admin/cv", label: "CV", end: false },
   { to: "/admin/messages", label: "Messages", end: false },
   { to: "/admin/seo", label: "SEO", end: false },

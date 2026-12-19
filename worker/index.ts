@@ -6,6 +6,7 @@ import projects from "./routes/projects";
 import articles from "./routes/articles";
 import cv from "./routes/cv";
 import contact from "./routes/contact";
+import education from "./routes/education";
 import admin from "./routes/admin";
 import content from "./routes/content";
 import { servePage } from "./seo/page";
@@ -20,6 +21,7 @@ app.route("/api/projects", projects);
 app.route("/api/articles", articles);
 app.route("/api/cv", cv);
 app.route("/api/contact", contact);
+app.route("/api/education", education);
 app.route("/api/admin", admin);
 app.route("/api", content);
 

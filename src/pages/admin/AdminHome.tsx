@@ -31,6 +31,11 @@ const manage = [
     text: "Groups of skills for the About and CV pages",
   },
   {
+    to: "/admin/education",
+    title: "Education page",
+    text: "Teaching background, subjects taught and educational interests",
+  },
+  {
     to: "/admin/cv",
     title: "CV",
     text: "Upload or replace the PDF behind the CV page's download button",
